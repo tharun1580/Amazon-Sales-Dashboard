@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Amazon Sales Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+
+            background:
+                radial-gradient(circle at top left, #edf7ff, transparent 35%),
+                radial-gradient(circle at bottom right, #e8fff2, transparent 35%),
+                #f6f8fc;
+
+            min-height: 100vh;
+
+            color: #222;
+
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+
+        body::before {
+
+            content: "";
+
+            position: fixed;
+
+            inset: -200px;
+
+            background:
+
+                linear-gradient(120deg,
+                    rgba(66, 133, 244, .08),
+                    rgba(0, 200, 83, .08),
+                    rgba(255, 193, 7, .08));
+
+            filter: blur(80px);
+
+            animation: moveBG 12s ease-in-out infinite alternate;
+
+            z-index: -1;
+        }
+
+        @keyframes moveBG {
+
+            from {
+                transform: translate(-40px, -20px) rotate(0deg);
+            }
+
+            to {
+                transform: translate(60px, 40px) rotate(8deg);
+            }
+        }
+
+        /* NAVBAR */
+
+        nav {
+
+            width: 100%;
+
+            position: sticky;
+
+            top: 0;
+
+            background: rgba(255, 255, 255, .75);
+
+            backdrop-filter: blur(18px);
+
+            border-bottom: 1px solid rgba(0, 0, 0, .05);
+
+            padding: 18px 7%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            z-index: 999;
+        }
+
+        .logo {
+
+            font-size: 24px;
+
+            font-weight: 700;
+
+            color: #111;
+        }
+
+        .logo span {
+
+            color: #ff9900;
+        }
+
+        nav a {
+
+            text-decoration: none;
+
+            color: #555;
+
+            margin-left: 30px;
+
+            transition: .3s;
+        }
+
+        nav a:hover {
+
+            color: #111;
+
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+
+        .hero {
+
+            text-align: center;
+
+            padding: 70px 20px 40px;
+        }
+
+        .hero h1 {
+
+            font-size: clamp(36px,5vw,60px);
+
+            font-weight: 700;
+
+            color: #111;
+
+            animation: fadeDown 1s;
+        }
+
+        .hero h1 span {
+
+            color: #ff9900;
+        }
+
+        .hero p {
+
+            max-width: 800px;
+
+            margin: 25px auto;
+
+            color: #666;
+
+            font-size: 18px;
+
+            line-height: 1.7;
+
+            animation: fadeUp 1s;
+        }
+
+        .hero button {
+
+            padding: 15px 35px;
+
+            border: none;
+
+            border-radius: 50px;
+
+            background: linear-gradient(135deg,#ff9900,#ffb84d);
+
+            color: white;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            transition: .35s;
+
+            box-shadow: 0 15px 35px rgba(255,153,0,.25);
+        }
+
+        .hero button:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow: 0 25px 45px rgba(255,153,0,.35);
+        }
+
+        /* Dashboard Card */
+
+        .dashboard {
+
+            width: 92%;
+
+            max-width: 1500px;
+
+            margin: 50px auto 80px;
+
+            padding: 25px;
+
+            border-radius: 30px;
+
+            background: rgba(255,255,255,.75);
+
+            backdrop-filter: blur(20px);
+
+            box-shadow:
+
+                0 20px 50px rgba(0,0,0,.08);
+
+            animation: fadeUp 1.3s;
+        }
+
+        .dashboard-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            margin-bottom: 25px;
+        }
+
+        .dashboard-header h2 {
+
+            font-size: 28px;
+
+            color: #222;
+        }
+
+        .badge {
+
+            background: #eef7ff;
+
+            color: #4285f4;
+
+            padding: 10px 20px;
+
+            border-radius: 40px;
+
+            font-weight: 600;
+        }
+
+        /* Tableau */
+
+        .tableauPlaceholder {
+
+            width: 100%;
+
+            height: 85vh;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 10px 35px rgba(0,0,0,.1);
+        }
+
+        .tableauViz {
+
+            width: 100%;
+
+            height: 100%;
+        }
+
+        /* Footer */
+
+        footer {
+
+            text-align: center;
+
+            padding: 40px;
+
+            color: #777;
+        }
+
+        /* Animations */
+
+        @keyframes fadeDown {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(-40px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(40px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width:900px){
+
+            nav{
+
+                padding:18px 20px;
+            }
+
+            .hero{
+
+                padding-top:50px;
+            }
+
+            .dashboard{
+
+                width:95%;
+            }
+
+            .tableauPlaceholder{
+
+                height:70vh;
+            }
+
+            .dashboard-header{
+
+                gap:15px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+Amazon<span>Sales</span>
+</div>
+
+<div>
+
+<a href="#">Home</a>
+
+<a href="#">Dashboard</a>
+
+<a href="#">Insights</a>
+
+<a href="#">About</a>
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<h1>Amazon Sales <span>Analytics Dashboard</span></h1>
+
+<p>
+
+Explore interactive business insights including revenue, profit,
+category performance, regional sales, customer trends and product
+analysis through a modern Tableau dashboard.
+
+</p>
+
+<button onclick="document.querySelector('.dashboard').scrollIntoView({behavior:'smooth'})">
+
+Explore Dashboard
+
+</button>
+
+</section>
+
+<section class="dashboard">
+
+<div class="dashboard-header">
+
+<h2>Interactive Tableau Dashboard</h2>
+
+<div class="badge">
+Live Analytics
+</div>
+
+</div>
+
+<div class='tableauPlaceholder' id='viz1751377036562'>
+
+<noscript>
+
+<a href='#'>
+
+<img alt='Amazon Sales'
+src='https://public.tableau.com/static/images/cu/current_17513769890290/Welcompage/1_rss.png'
+style='border:none' />
+
+</a>
+
+</noscript>
+
+<object class='tableauViz'>
+
+<param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+
+<param name='embed_code_version' value='3' />
+
+<param name='site_root' value='' />
+
+<param name='name' value='current_17513769890290/Welcompage' />
+
+<param name='tabs' value='no' />
+
+<param name='toolbar' value='yes' />
+
+<param name='static_image'
+value='https://public.tableau.com/static/images/cu/current_17513769890290/Welcompage/1.png' />
+
+<param name='animate_transition' value='yes' />
+
+<param name='display_static_image' value='yes' />
+
+<param name='display_spinner' value='yes' />
+
+<param name='display_overlay' value='yes' />
+
+<param name='display_count' value='yes' />
+
+<param name='language' value='en-US' />
+
+<param name='filter' value='publish=yes' />
+
+</object>
+
+</div>
+
+</section>
+
+<footer>
+
+Designed with ❤️ for Amazon Sales Analytics
+
+</footer>
+
+<script>
+
+var divElement = document.getElementById('viz1751377036562');
+
+var vizElement = divElement.getElementsByTagName('object')[0];
+
+vizElement.style.width = "100%";
+
+vizElement.style.height = "100%";
+
+var scriptElement = document.createElement('script');
+
+scriptElement.src =
+'https://public.tableau.com/javascripts/api/viz_v1.js';
+
+vizElement.parentNode.insertBefore(scriptElement, vizElement);
+
+</script>
+
+</body>
+
+</html>
